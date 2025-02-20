@@ -1,9 +1,35 @@
 # Sección 1. (20%) Documentación del proceso de aprendizaje automático:
 [Machine Learning Canvas Proyecto BI.pdf](https://github.com/user-attachments/files/18877133/Machine.Learning.Canvas.Proyecto.BI.pdf)
-
 ***
 
 # Sección 2. (20%) Entendimiento y preparación de los datos (a nivel de código y análisis):
+## **Entendimiento de los datos**
+Se trabajó con un set de 57’063 datos. Cada uno de ellos representa una noticia, que a su vez tiene tiene asociada las siguientes características:
+-	ID (string): dato cuyo valor en todas las noticias es ‘ID’
+-	Label (binario): 0 si la noticia es falsa, 1 de lo contrario
+-	Título (string): contiene el título de noticia
+-	Descripción (string): contiene la descripción de la noticia
+-	Fecha (date): contiene la fecha en que la noticia fue emitida
+
+Dentro de este conjunto de noticias, 23905 de ellas son falsas y el restante (33158) son verdaderas. Por otro lado, en promedio, un título de una noticia contiene aproximadamente 95 caracteres y las descripciones varían entre 0 y 1400 caracteres. Cabe destacar que las noticias verdaderas tienen, en promedio, un título más corto que las noticias falsas y estas últimas tienden a tener una descripción más corta. Las anteriores características se detallaron con la intención de encontrar patrones que pudiesen verse a simple vista sobre las noticias verídicas y las noticias falsas; sin embargo, se halló que no tienen atributos altamente diferentes que pudieran identificarse a simple vista. 
+
+Teniendo en cuenta que el objetivo de los modelos es predecir si una noticia es falsa o verdadera, se tienen en cuenta los atributos de Titulo, Descripción y Label para el entrenamiento delos modelos, pues son datos de los que se puede inferir patrones en las palabras para cumplir con el fin de clasificación. Así pues, los atributos de ID y Fecha de una noticia son descartados, debido a que no aportan información relevante para cumplir con la tarea (por ejemplo, que una noticia sea falsa o verdadera no depende de la fecha en la que haya sido elaborada).
+
+## **Calidad de los datos**
+En cuanto a la **completitud** de los datos, se destaca que 16 noticias no contienen un título. Todas estas noticias están marcadas como falsas, por lo que se decidió conservarlas en lugar de eliminarlas (que una noticia no contenga un titular da paso a sospechas sobre su veracidad). Por otro lado, en total se hallaron 875 noticias **duplicadas**. Como los datos duplicados afectan el aprendizaje de los modelos, se decidió remover aquellos datos redundantes. De manera similar, se identificó un **duplicado parcial**; es decir, una noticia con el mismo nombre y descripción, pero diferente Label. Ya que esta es una ocurrencia que puede afectar considerablemente el rendimiento de los modelos, se optó por eliminar ambos datos del data set.
+
+## **Preparación de los datos**
+El proceso de preparación de datos consistió en los siguientes pasos:
+1.	Limpieza de datos
+2.	Preprocesamiento de datos
+
+**Limpieza de datos:**
+En esta fase se eliminaron los duplicados totales y duplicados parciales, con el fin de que la redundancia de información o las inconsistencias no impactaran de manera negativa a los modelos. 
+
+**Preprocesamiento de datos:**
+En esta fase se optó por tokenizar, lematizar, normalizar y vectorizar la información, ya que era una forma de transformar los datos me manera que sirviera como input para casi cualquier tipo de modelo. En la tokenización se dividieron todas las palabras y símbolos de los títulos y las noticias, para que cada una de ellas pudiera ser trabajada por aparte. En la lematización, cada una de las palabras se redujo a su forma base o lema, con el fin de que todas conservaran un formato parecido en cuanto a su conjugación, pero sin perder su semántica. En la normalización, se removieron los símbolos de puntuación y acentuación, el formato establecido fue la letra minúscula, los números escritos en su representación simbólica se cambiaron por su representación en letras y se eliminaron las palabras vacías, ya que esto ayuda a reducción de ambigüedad y a la optimización de recursos computacionales. Finalmente, la vectorización consistió en elaborar una representación numérica de las palabras de los títulos y descripciones que ya habían tokenizadas, lematizadas y normalizadas. Esta representación fue clave porque determinó el formato en el que los datos ingresarían a los demás modelos.  
+
+
 ## **Justificación del Uso de Oversampling en Noticias Falsas**
 Durante el proceso de preparación de datos, se identificó un desbalance de clases en el conjunto de datos original. Como se observa en la distribución, la cantidad de noticias verídicas (clase 1) es superior a la cantidad de noticias falsas (clase 0), con una proporción cercana al 60%-40%. Este desbalance puede afectar el desempeño del modelo, especialmente en tareas donde la detección de la clase minoritaria (noticias falsas) es fundamental para el problema que se intenta resolver.
 
