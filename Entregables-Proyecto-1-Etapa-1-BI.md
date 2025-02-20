@@ -42,7 +42,7 @@ Dado que el modelo debía procesar texto, fue necesario convertir los datos en u
 - Evita problemas de frecuencia absoluta: A diferencia de Bag of Words, que solo contabiliza la frecuencia de palabras, TF-IDF ajusta estos valores al asignar menor peso a palabras comunes y mayor peso a términos distintivos en el conjunto de datos.
 - Menor complejidad computacional comparado con Word Embeddings: Mientras que word embeddings (como Word2Vec o BERT) requieren entrenamientos adicionales y grandes volúmenes de datos para capturar relaciones semánticas profundas, TF-IDF proporciona una representación eficaz y directa del texto sin depender de modelos preentrenados.
 
-Para maximizar la capacidad del modelo, se utilizó TF-IDF de n-gramas (1,2), permitiendo capturar relaciones tanto de palabras individuales como de pares de palabras en los textos. Se estableció un límite de 6000 características (max_features=6000) tanto para los títulos como para las descripciones, asegurando un balance entre la representatividad de las palabras y la eficiencia computacional.
+Para maximizar la capacidad del modelo, se utilizó TF-IDF de n-gramas (1,3), permitiendo capturar relaciones tanto de palabras individuales como de pares de palabras en los textos. Se estableció un límite de 6000 características (max_features=6000) tanto para los títulos como para las descripciones, asegurando un balance entre la representatividad de las palabras y la eficiencia computacional.
 
 ***
 
@@ -53,9 +53,10 @@ _Fundamentos del Algoritmo_: SVM trabaja encontrando el hiperplano óptimo que s
 
 Para mejorar la generalización del modelo y evitar sobreajuste, se configuraron los siguientes hiperparámetros:
 
-- C=0.75 → Regularización que controla el margen de separación. Un valor más alto haría que el modelo se ajuste demasiado a los datos de entrenamiento, mientras que uno más bajo permitiría mayor margen a costa de errores en clasificación. Se encontró que 0.75 proporcionaba un equilibrio adecuado.
+- C=0.5 → Regularización que controla el margen de separación. Un valor más alto haría que el modelo se ajuste demasiado a los datos de entrenamiento, mientras que uno más bajo permitiría mayor margen a costa de errores en clasificación. Se encontró que 0.75 proporcionaba un equilibrio adecuado.
 - random_state=42 → Se estableció para garantizar la reproducibilidad de los experimentos.
 - dual=False → Se desactivó la formulación dual para mejorar la eficiencia computacional, ya que el número de muestras es mayor que el número de características.
+- class_weight={0:1, 1:1.2} → Se ajustó el peso de las clases para compensar el ligero desbalance en los datos originales, otorgando un peso mayor (1.2) a la clase 1 (noticias verídicas) en comparación con la clase 0 (noticias falsas, peso=1). Este ajuste permite que el modelo sea más sensible a la detección de noticias verídicas sin descuidar la clasificación de noticias falsas, logrando un mejor balance en las predicciones y reduciendo posibles sesgos hacia la clase mayoritaria.
 
 ***
 
@@ -65,26 +66,26 @@ Para evaluar el rendimiento del modelo, se aplicó validación cruzada estratifi
 Resultados Obtenidos
 Las métricas obtenidas en la evaluación del modelo fueron las siguientes:
 
-![image](https://github.com/user-attachments/assets/31339db7-d9be-432a-9131-92b081772b0d)
+![image](https://github.com/user-attachments/assets/58cd3f19-a2b5-4300-ac9c-051d7b852ba1)
 
-- Precisión (Precision = 90.63%)
+- Precisión (Precision = 90.10%)
 La precisión mide qué porcentaje de las noticias clasificadas como falsas realmente lo son. Un valor alto implica que el modelo comete pocos falsos positivos (es decir, pocas noticias verdaderas son clasificadas erróneamente como falsas).
 En este caso, una precisión del 90.63% significa que más del 90% de las noticias detectadas como falsas realmente lo son.
 
-- Recall (Recall = 94.46%)
+- Recall (Recall = 95.69%)
 El recall mide qué porcentaje de las noticias falsas fueron correctamente detectadas por el modelo.
 Un recall alto (94.46%) indica que el modelo es muy efectivo detectando noticias falsas, lo cual es crucial en este tipo de problemas, ya que no detectar noticias falsas puede contribuir a la propagación de desinformación.
 
-- F1-Score (F1 = 92.50%)
+- F1-Score (F1 = 92.81%)
 El F1-score es la media armónica entre precisión y recall, proporcionando una visión equilibrada del desempeño general del modelo.
 Con 92.50%, el modelo demuestra ser robusto, logrando un balance adecuado entre minimizar falsos positivos y falsos negativos.
 
-- Accuracy (92.18%)
+- Accuracy (92.43%)
 La precisión global del modelo, considerando ambas clases, demuestra un rendimiento sólido y consistente.
 
 **Matriz de Confusión:**
-- Falsos positivos (3198 casos): Noticias verídicas clasificadas incorrectamente como falsas. Aunque este número es relativamente bajo, sigue siendo importante minimizarlo para evitar censurar información veraz.
-- Falsos negativos (1814 casos): Noticias falsas clasificadas incorrectamente como verídicas. Un número bajo en este aspecto es clave para evitar la propagación de desinformación.
+- Falsos positivos (3440 casos): Noticias verídicas clasificadas incorrectamente como falsas. Aunque este número es relativamente bajo, sigue siendo importante minimizarlo para evitar censurar información veraz.
+- Falsos negativos (1412 casos): Noticias falsas clasificadas incorrectamente como verídicas. Un número bajo en este aspecto es clave para evitar la propagación de desinformación.
 
 El modelo demuestra un buen equilibrio entre precisión y recall, minimizando ambos tipos de errores y asegurando que la clasificación sea confiable.
 
