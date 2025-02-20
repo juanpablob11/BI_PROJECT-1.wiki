@@ -1,7 +1,33 @@
 # Sección 1. (20%) Documentación del proceso de aprendizaje automático:
 [Machine Learning Canvas Proyecto BI.pdf](https://github.com/user-attachments/files/18877133/Machine.Learning.Canvas.Proyecto.BI.pdf)
 
+***
+
 # Sección 2. (20%) Entendimiento y preparación de los datos (a nivel de código y análisis):
+## **Justificación del Uso de Oversampling en Noticias Falsas**
+Durante el proceso de preparación de datos, se identificó un desbalance de clases en el conjunto de datos original. Como se observa en la distribución, la cantidad de noticias verídicas (clase 1) es superior a la cantidad de noticias falsas (clase 0), con una proporción cercana al 60%-40%. Este desbalance puede afectar el desempeño del modelo, especialmente en tareas donde la detección de la clase minoritaria (noticias falsas) es fundamental para el problema que se intenta resolver.
+
+### Impacto del Desbalance de Clases
+Cuando se entrena un modelo de Machine Learning con datos desbalanceados, se pueden presentar los siguientes problemas:
+
+- Sesgo hacia la clase mayoritaria: El modelo tiende a aprender patrones más fuertes en la clase con mayor cantidad de datos (noticias verídicas), lo que puede resultar en una clasificación pobre para la clase minoritaria (noticias falsas).
+- Métricas engañosas: Una alta precisión global puede ser engañosa, ya que el modelo puede simplemente predecir la clase mayoritaria con alta frecuencia y aún así obtener una buena precisión sin realmente detectar eficazmente noticias falsas.
+- Menor recall en la clase minoritaria: La baja representación de noticias falsas en el entrenamiento provoca que el modelo tenga dificultad en reconocer estas instancias, lo que genera un alto número de falsos negativos (noticias falsas clasificadas incorrectamente como verídicas).
+
+### Aplicación de Oversampling para Balanceo de Clases
+Para mitigar estos efectos, se aplicó oversampling a la clase de noticias falsas, generando nuevas instancias sintéticas hasta alcanzar un balance 50%-50% con la clase de noticias verídicas.
+
+- El proceso se realizó con un script propio asistido por ChatGPT, que generó réplicas sintéticas de noticias falsas, asegurando que la distribución de palabras y características clave se mantuviera representativa del conjunto original.
+- El nuevo conjunto de datos contenía cantidades iguales de ambas clases, eliminando el sesgo hacia la clase mayoritaria.
+
+### Mejoras Observadas en el Modelo
+Después de aplicar el oversampling, se evidenciaron mejoras en el rendimiento del modelo:
+
+- Incremento en recall para la clase de noticias falsas: La capacidad del modelo para detectar noticias falsas aumentó, reduciendo los falsos negativos.
+- Reducción del sesgo hacia noticias verídicas: El modelo dejó de priorizar la clasificación de noticias como verídicas y aprendió patrones más robustos para detectar noticias falsas.
+- Mejora general en métricas de evaluación: Se observó un incremento de entre 2-3% en las métricas clave (accuracy, F1-score y recall), lo que indica que el modelo ahora clasifica con mayor precisión ambas clases.
+
+***
 
 # Sección 3. (20%) Modelado y evaluación:
 ## Algoritmo #1: Support Vector Machine (SVM) - Juan Pablo Baron Sandoval
@@ -62,7 +88,11 @@ La precisión global del modelo, considerando ambas clases, demuestra un rendimi
 
 El modelo demuestra un buen equilibrio entre precisión y recall, minimizando ambos tipos de errores y asegurando que la clasificación sea confiable.
 
+***
+
 # Sección 4. (20%) Resultados: 
+
+***
 
 # Sección 5. (8%) Trabajo en equipo:
 
