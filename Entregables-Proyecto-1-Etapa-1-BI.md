@@ -45,15 +45,15 @@ Las métricas obtenidas en la evaluación del modelo fueron las siguientes:
 La precisión mide qué porcentaje de las noticias clasificadas como falsas realmente lo son. Un valor alto implica que el modelo comete pocos falsos positivos (es decir, pocas noticias verdaderas son clasificadas erróneamente como falsas).
 En este caso, una precisión del 90.63% significa que más del 90% de las noticias detectadas como falsas realmente lo son.
 
--Recall (Recall = 94.46%)
+- Recall (Recall = 94.46%)
 El recall mide qué porcentaje de las noticias falsas fueron correctamente detectadas por el modelo.
 Un recall alto (94.46%) indica que el modelo es muy efectivo detectando noticias falsas, lo cual es crucial en este tipo de problemas, ya que no detectar noticias falsas puede contribuir a la propagación de desinformación.
 
--F1-Score (F1 = 92.50%)
+- F1-Score (F1 = 92.50%)
 El F1-score es la media armónica entre precisión y recall, proporcionando una visión equilibrada del desempeño general del modelo.
 Con 92.50%, el modelo demuestra ser robusto, logrando un balance adecuado entre minimizar falsos positivos y falsos negativos.
 
--Accuracy (92.18%)
+- Accuracy (92.18%)
 La precisión global del modelo, considerando ambas clases, demuestra un rendimiento sólido y consistente.
 
 **Matriz de Confusión:**
