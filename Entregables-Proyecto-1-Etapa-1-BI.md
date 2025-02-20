@@ -114,8 +114,41 @@ La precisión global del modelo, considerando ambas clases, demuestra un rendimi
 - Falsos negativos (1412 casos): Noticias falsas clasificadas incorrectamente como verídicas. Un número bajo en este aspecto es clave para evitar la propagación de desinformación.
 
 El modelo demuestra un buen equilibrio entre precisión y recall, minimizando ambos tipos de errores y asegurando que la clasificación sea confiable.
-
 ***
+
+## Algoritmo #2: Naïve Bayes - María José Amorocho
+Para el segundo modelo de clasificación, se usó el algoritmo de Naive Bayes implementando la clase `MultinomialNB`. El modelo es entrenado usando validación cruzada con k-fold (donde, en este caso, el data set se divide en 10 subconjuntos y se entrena 10 veces.  
+
+### **1. Modelo de Aprendizaje: Naïve Bayes**
+Teniendo en cuenta que el volumen de los datos y la vectorización hecha decidió implementarse Naive Bayes porque es un algoritmo que permite tener un consumo de memoria aceptable, es relativamente rápido y es eficiente con el procesamiento de textos vectorizados usando representaciones TF-IDF. Además, no se ve influenciado por los sobreajustes, lo que permite tener un mejor modelo. 
+
+_Fundamentos del Algoritmo_: en términos generales, Naïve Bayes es un clasificador probabilístico que se basa en el Teorema de Bayes, utilizado sobre todo en clasificación de textos. Este algoritmo supone que todas las características son independientes ente sí, lo que hace que los cálculos sean más sencillos. En este caso, para clasificar si una noticia es verdadera o no, este algoritmo tiene en cuenta el número de noticias falsas del data set, el número de noticias verdaderas del data set, el conteo de cada palabra en noticias de cada clase (verdadera o falsa) y un parámetro Alpha, que representa el suavizado de Laplace. Este parámetro sirve para evitar inconvenientes cuando una palabra no ha aparecido antes y se intenta determinar la probabilidad de que pertenezca a una noticia falsa o verdadera. Lo común es usar Alpha = 1. Un valor de Alpha cercano a cero indicaría un suavizado ligero; es decir que los datos están bien distribuidos y hay suficientes ejemplos de cada palabra tanto en noticias falsas como verdaderas. Por otro lado, un valor mayor a 1 suavizaría las probabilidades, lo que quiere decir que fue necesario forzar una probabilidad mínima para las palabras no observadas.
+
+Para mejorar los resultados del modelo se ajustó el parámetro Alpha usando la clase GridSearchCV. En este caso, el valor óptimo de Alpha fue de 0.1 lo que quiere decir que los datos tienen buena cobertura y no necesitas mucho suavizado. 
+
+
+### **2. Validación y Evaluación del Modelo**
+Para evaluar el rendimiento del modelo se aplicó validación cruzada estratificada, con k=10. A continuación se muestran los resultados obtenidos usando validación cruzada.
+ 
+![image](https://github.com/user-attachments/assets/95d93302-f694-469d-8d1e-0b6e37596662)
+
+* **Accuracy**: la exactitud del modelo fue de 0.8989, lo que quiere decir que el modelo clasificó correctamente aproximadamente el 89.89% de las noticias o en otras palabras, que el modelo clasifica correctamente 9 de cada 10 noticias (aproximadamente).
+
+* **Precisión**: la precisión del modelo es de 0.8481. Esto significa que, de todas las predicciones de noticias falsas que hizo el modelo, el 84.81% de ellas realmente eran falsas. Como la precisión es alta (mayor al 80%) se puede decir que el modelo no generó un número significativo de falsos positivos; es decir, que el modelo clasificó una gran cantidad de noticias falsas como verdaderas.
+
+* **Recall**: la sensibilidad del modelo es de 0.9771, lo que quiere decir que de todas las noticias falsas que había en el data set, el modelo logró clasificar el 97% de ellas correctamente (como falsas). En otras palabras, solo el 3% de las noticias falsas fueron clasificadas como verdaderas por el modelo.
+
+* **F1-Score**: esta métrica fue de 0.9080. El resultado sugiere que el modelo, en general, es bueno, pues logró balancear la clasificación de noticias falsas y evitar falsos positivos (clasificar noticias verdaderas como falsas). 
+
+En cuanto a la matriz de confusión, se puede notar lo siguiente:
+-	Hubo 5730 noticias falsas que fueron clasificadas erróneamente como verdaderas (falsos positivos)
+-	Hubo 749 noticias verdaderas que fueron clasificadas erróneamente como falsas (falsos negativos)
+
+Finalmente, respecto a la interpretación por clase se hacen las siguientes observaciones:
+-	**Para noticias falsas**: si el modelo clasifica una noticia como falsa, hay un 97% de probabilidad de que así sea. No obstante, no es capaz de detectar un 18% de las noticias que realmente son falsas.
+-	**Para las noticias verdaderas**: si el modelo clasifica una noticia como verdadera, hay un 85% de probabilidad de que así sea. Igualmente, detecta de manera correcta el 98% de las noticias verdaderas. 
+
+
 
 # Sección 4. (20%) Resultados: 
 
