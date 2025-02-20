@@ -7,7 +7,9 @@
 ## Algoritmo #1: Support Vector Machine (SVM) - Juan Pablo Baron Sandoval
 Para la tarea de clasificación de noticias falsas, se utilizó un modelo de clasificación basado en Support Vector Machines (SVM), específicamente Linear Support Vector Classifier (LinearSVC), el cual fue entrenado y evaluado utilizando validación cruzada con k-folds (k=10). Este enfoque permitió garantizar la estabilidad y generalización del modelo al mitigar problemas de sobreajuste y evaluar su rendimiento en diferentes subconjuntos de datos.
 
-**1. Representación de Datos y Elección de TF-IDF**
+***
+
+### **1. Representación de Datos y Elección de TF-IDF**
 Dado que el modelo debía procesar texto, fue necesario convertir los datos en una representación numérica adecuada para el aprendizaje automático. Para ello, se utilizó la técnica de TF-IDF (Term Frequency-Inverse Document Frequency), que convierte cada noticia en un vector de características basado en la frecuencia y relevancia de las palabras dentro del corpus. La elección de TF-IDF sobre otras técnicas, como word embeddings o Bag of Words (BoW), se fundamentó en varias razones clave:
 
 - Compatibilidad con SVM: Los modelos basados en Support Vector Machines operan mejor con datos dispersos y de alta dimensionalidad, lo que hace que TF- IDF sea una opción ideal, ya que genera representaciones escasas y bien distribuidas de los textos.
@@ -16,11 +18,12 @@ Dado que el modelo debía procesar texto, fue necesario convertir los datos en u
 
 Para maximizar la capacidad del modelo, se utilizó TF-IDF de n-gramas (1,2), permitiendo capturar relaciones tanto de palabras individuales como de pares de palabras en los textos. Se estableció un límite de 6000 características (max_features=6000) tanto para los títulos como para las descripciones, asegurando un balance entre la representatividad de las palabras y la eficiencia computacional.
 
-**2. Modelo de Aprendizaje Automático: Support Vector Machines (SVM) con Kernel Lineal**
+***
+
+### **2. Modelo de Aprendizaje Automático: Support Vector Machines (SVM) con Kernel Lineal**
 El clasificador seleccionado fue LinearSVC, una implementación optimizada de Support Vector Machines para problemas linealmente separables en espacios de alta dimensionalidad. En este caso, cada noticia, después de ser transformada mediante TF-IDF, se representa como un vector en un espacio n-dimensional de características.
 
-_Fundamentos del Algoritmo_
-SVM trabaja encontrando el hiperplano óptimo que separa las clases de manera que se maximice el margen entre los puntos de datos más cercanos de cada categoría (vectores de soporte). Dado que después de aplicar TF-IDF, cada noticia se encuentra en un espacio de 6000 dimensiones por cada fuente textual (título y descripción), la SVM busca un hiperplano de n-1 dimensiones que maximiza la separación entre clases en este espacio de alta dimensionalidad.
+_Fundamentos del Algoritmo_: SVM trabaja encontrando el hiperplano óptimo que separa las clases de manera que se maximice el margen entre los puntos de datos más cercanos de cada categoría (vectores de soporte). Dado que después de aplicar TF-IDF, cada noticia se encuentra en un espacio de 6000 dimensiones por cada fuente textual (título y descripción), la SVM busca un hiperplano de n-1 dimensiones que maximiza la separación entre clases en este espacio de alta dimensionalidad.
 
 Para mejorar la generalización del modelo y evitar sobreajuste, se configuraron los siguientes hiperparámetros:
 
@@ -28,7 +31,9 @@ Para mejorar la generalización del modelo y evitar sobreajuste, se configuraron
 - random_state=42 → Se estableció para garantizar la reproducibilidad de los experimentos.
 - dual=False → Se desactivó la formulación dual para mejorar la eficiencia computacional, ya que el número de muestras es mayor que el número de características.
 
-**3. Validación y Evaluación del Modelo**
+***
+
+### **3. Validación y Evaluación del Modelo**
 Para evaluar el rendimiento del modelo, se aplicó validación cruzada estratificada con k=10 (StratifiedKFold), asegurando que la distribución de clases se mantuviera en cada partición del conjunto de datos.
 
 Resultados Obtenidos
