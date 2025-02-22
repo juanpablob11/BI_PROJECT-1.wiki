@@ -132,22 +132,22 @@ Para mejorar los resultados del modelo se ajustó el parámetro Alpha usando la 
 ### **2. Validación y Evaluación del Modelo**
 Para evaluar el rendimiento del modelo se aplicó validación cruzada estratificada, con k=10. A continuación se muestran los resultados obtenidos usando validación cruzada.
  
-![image](https://github.com/user-attachments/assets/95d93302-f694-469d-8d1e-0b6e37596662)
+![image](https://github.com/user-attachments/assets/ef9b0efc-ee78-48ea-835e-72fc2f265750)
 
-* **Accuracy**: la exactitud del modelo fue de 0.8989, lo que quiere decir que el modelo clasificó correctamente aproximadamente el 89.89% de las noticias o en otras palabras, que el modelo clasifica correctamente 9 de cada 10 noticias (aproximadamente).
+* **Accuracy**: la exactitud del modelo fue de 0.8976, lo que quiere decir que el modelo clasificó correctamente aproximadamente el 89.76% de las noticias o en otras palabras, que el modelo clasifica correctamente 9 de cada 10 noticias (aproximadamente).
 
-* **Precisión**: la precisión del modelo es de 0.8481. Esto significa que, de todas las predicciones de noticias falsas que hizo el modelo, el 84.81% de ellas realmente eran falsas. Como la precisión es alta (mayor al 80%) se puede decir que el modelo no generó un número significativo de falsos positivos; es decir, que el modelo clasificó una gran cantidad de noticias falsas como verdaderas.
+* **Precisión**: la precisión del modelo es de 0.8482. Esto significa que, de todas las predicciones de noticias falsas que hizo el modelo, el 84.82% de ellas realmente eran falsas. Como la precisión es alta (mayor al 80%) se puede decir que el modelo no generó un número significativo de falsos positivos; es decir, que el modelo clasificó una gran cantidad de noticias falsas como verdaderas.
 
-* **Recall**: la sensibilidad del modelo es de 0.9771, lo que quiere decir que de todas las noticias falsas que había en el data set, el modelo logró clasificar el 97% de ellas correctamente (como falsas). En otras palabras, solo el 3% de las noticias falsas fueron clasificadas como verdaderas por el modelo.
+* **Recall**: la sensibilidad del modelo es de 0.9757, lo que quiere decir que de todas las noticias falsas que había en el data set, el modelo logró clasificar el 97% de ellas correctamente (como falsas). En otras palabras, solo el 3% de las noticias falsas fueron clasificadas como verdaderas por el modelo.
 
-* **F1-Score**: esta métrica fue de 0.9080. El resultado sugiere que el modelo, en general, es bueno, pues logró balancear la clasificación de noticias falsas y evitar falsos positivos (clasificar noticias verdaderas como falsas). 
+* **F1-Score**: esta métrica fue de 0.9075. El resultado sugiere que el modelo, en general, es bueno, pues logró balancear la clasificación de noticias falsas y evitar falsos positivos (clasificar noticias verdaderas como falsas). 
 
 En cuanto a la matriz de confusión, se puede notar lo siguiente:
--	Hubo 5730 noticias falsas que fueron clasificadas erróneamente como verdaderas (falsos positivos)
--	Hubo 749 noticias verdaderas que fueron clasificadas erróneamente como falsas (falsos negativos)
+-	Hubo 4233 noticias falsas que fueron clasificadas erróneamente como verdaderas (falsos positivos)
+-	Hubo 588 noticias verdaderas que fueron clasificadas erróneamente como falsas (falsos negativos)
 
 Finalmente, respecto a la interpretación por clase se hacen las siguientes observaciones:
--	**Para noticias falsas**: si el modelo clasifica una noticia como falsa, hay un 97% de probabilidad de que así sea. No obstante, no es capaz de detectar un 18% de las noticias que realmente son falsas.
+-	**Para noticias falsas**: si el modelo clasifica una noticia como falsa, hay un 97% de probabilidad de que así sea. No obstante, no es capaz de detectar un 19% de las noticias que realmente son falsas.
 -	**Para las noticias verdaderas**: si el modelo clasifica una noticia como verdadera, hay un 85% de probabilidad de que así sea. Igualmente, detecta de manera correcta el 98% de las noticias verdaderas. 
 
 
