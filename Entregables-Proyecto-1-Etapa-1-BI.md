@@ -150,9 +150,15 @@ Finalmente, respecto a la interpretación por clase se hacen las siguientes obse
 -	**Para noticias falsas**: si el modelo clasifica una noticia como falsa, hay un 97% de probabilidad de que así sea. No obstante, no es capaz de detectar un 19% de las noticias que realmente son falsas.
 -	**Para las noticias verdaderas**: si el modelo clasifica una noticia como verdadera, hay un 85% de probabilidad de que así sea. Igualmente, detecta de manera correcta el 98% de las noticias verdaderas. 
 
+***
 
+# Sección 4. (20%) Resultados:
+ 
+## Descripción de los resultados obtenidos
 
-# Sección 4. (20%) Resultados: 
+## Análisis de las palabras seleccionadas
+La palabra más repetida tanto en noticias verdaderas como en noticias falsas es 'gobierno' y en proporciones relativamente similares. No obstante, palabras como 'iniciativa', 'segun' y 'podria' hacen parte del top 10 de las palabras más frecuentes en noticias  falsas, por lo que podrían seleccionarse para seleccionar noticias no verídicas. 
+Estas palabras son claves para la organización precisamente porque, para una noticia que contenga en gran proporción estas palabras, puede sospecharse de su veracidad y su análisis podría considerarse como prioritario para detectar a tiempo si es falsa o no. Mientras se determina esto, podría ser útil marcar la noticia como 'veracidad no confirmada' y que los consumidores se enteren sobre el tipo de información que están leyendo. 
 
 ***
 
