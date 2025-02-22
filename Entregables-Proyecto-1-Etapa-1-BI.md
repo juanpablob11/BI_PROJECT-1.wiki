@@ -58,6 +58,7 @@ Después de aplicar el oversampling, se evidenciaron mejoras en el rendimiento d
 ***
 
 # Sección 3. (20%) Modelado y evaluación:
+Para todos los algoritmos se probo sobre alrededor de 47k datos ya que otros 17k jamas fueron presentados al modelo para verificar su correcta generalizacion en los tres algoritmos.
 ## Algoritmo #1: Support Vector Machine (SVM) - Juan Pablo Baron Sandoval
 Para la tarea de clasificación de noticias falsas, se utilizó un modelo de clasificación basado en Support Vector Machines (SVM), específicamente Linear Support Vector Classifier (LinearSVC), el cual fue entrenado y evaluado utilizando validación cruzada con k-folds (k=10). Este enfoque permitió garantizar la estabilidad y generalización del modelo al mitigar problemas de sobreajuste y evaluar su rendimiento en diferentes subconjuntos de datos.
 
@@ -94,26 +95,26 @@ Para evaluar el rendimiento del modelo, se aplicó validación cruzada estratifi
 Resultados Obtenidos
 Las métricas obtenidas en la evaluación del modelo fueron las siguientes:
 
-![image](https://github.com/user-attachments/assets/58cd3f19-a2b5-4300-ac9c-051d7b852ba1)
+![image](https://github.com/user-attachments/assets/6c5a3eae-27e1-4d84-b98f-3a5e642f8b2b)
 
-- Precisión (Precision = 90.10%)
+- Precisión (Precision = 89.50%)
 La precisión mide qué porcentaje de las noticias clasificadas como falsas realmente lo son. Un valor alto implica que el modelo comete pocos falsos positivos (es decir, pocas noticias verdaderas son clasificadas erróneamente como falsas).
 En este caso, una precisión del 90.63% significa que más del 90% de las noticias detectadas como falsas realmente lo son.
 
-- Recall (Recall = 95.69%)
+- Recall (Recall = 95.21%)
 El recall mide qué porcentaje de las noticias falsas fueron correctamente detectadas por el modelo.
 Un recall alto (94.46%) indica que el modelo es muy efectivo detectando noticias falsas, lo cual es crucial en este tipo de problemas, ya que no detectar noticias falsas puede contribuir a la propagación de desinformación.
 
-- F1-Score (F1 = 92.81%)
+- F1-Score (F1 = 92.27%)
 El F1-score es la media armónica entre precisión y recall, proporcionando una visión equilibrada del desempeño general del modelo.
 Con 92.50%, el modelo demuestra ser robusto, logrando un balance adecuado entre minimizar falsos positivos y falsos negativos.
 
-- Accuracy (92.43%)
+- Accuracy (91.78%)
 La precisión global del modelo, considerando ambas clases, demuestra un rendimiento sólido y consistente.
 
 **Matriz de Confusión:**
-- Falsos positivos (3440 casos): Noticias verídicas clasificadas incorrectamente como falsas. Aunque este número es relativamente bajo, sigue siendo importante minimizarlo para evitar censurar información veraz.
-- Falsos negativos (1412 casos): Noticias falsas clasificadas incorrectamente como verídicas. Un número bajo en este aspecto es clave para evitar la propagación de desinformación.
+- Falsos positivos (2707casos): Noticias verídicas clasificadas incorrectamente como falsas. Aunque este número es relativamente bajo, sigue siendo importante minimizarlo para evitar censurar información veraz.
+- Falsos negativos (1161 casos): Noticias falsas clasificadas incorrectamente como verídicas. Un número bajo en este aspecto es clave para evitar la propagación de desinformación.
 
 El modelo demuestra un buen equilibrio entre precisión y recall, minimizando ambos tipos de errores y asegurando que la clasificación sea confiable.
 ***
