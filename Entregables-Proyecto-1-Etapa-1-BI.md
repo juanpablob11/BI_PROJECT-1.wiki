@@ -239,7 +239,7 @@ La palabra más repetida tanto en noticias verdaderas como en noticias falsas es
 Estas palabras son claves para la organización precisamente porque, para una noticia que contenga en gran proporción estas palabras, puede sospecharse de su veracidad y su análisis podría considerarse como prioritario para detectar a tiempo si es falsa o no. Mientras se determina esto, podría ser útil marcar la noticia como 'veracidad no confirmada' y que los consumidores se enteren sobre el tipo de información que están leyendo. 
 
 ## Archivo con datos por predecir
-[fake_news_test_pred.csv](https://github.com/user-attachments/files/18923465/fake_news_test_pred.csv)
+[particion_prueba_estudiantes.csv](https://github.com/user-attachments/files/18926305/particion_prueba_estudiantes.csv)
 
 
 ***
