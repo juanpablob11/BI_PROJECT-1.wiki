@@ -165,4 +165,96 @@ Estas palabras son claves para la organización precisamente porque, para una no
 
 # Sección 5. (8%) Trabajo en equipo:
 
+## 1. Roles y Responsabilidades  
+
+### Líder de Proyecto – Juan Pablo Barón  
+- Coordinó el equipo y definió el cronograma de trabajo.  
+- Organizó reuniones semanales para seguimiento del avance.  
+- Gestionó la entrega final del proyecto.  
+- **Tiempo dedicado:** 8 horas.  
+
+### Ingeniera de Datos – María José Amorocho  
+- Realizó el preprocesamiento de los datos, incluyendo limpieza y tokenización con NLTK.  
+- Implementó técnicas de balanceo de datos para mejorar la calidad del modelo.  
+- Analizó la distribución de datos y seleccionó características relevantes. 
+- Realizo la presentacion final del equipo. 
+- **Tiempo dedicado:** 9 horas.  
+
+### Ingeniero de Software – Julián Mondragón  
+- Evaluó el rendimiento de los modelos con métricas como precisión, recall y F1-score.  
+- Creó gráficos con Matplotlib y Seaborn para visualizar los resultados.  
+- Documentó el código y realizó pruebas para asegurar el correcto funcionamiento.  
+- Documento las actas de equipo para el registro de las reuniones y los avances.
+- **Tiempo dedicado:** 6 horas.  
+
+---
+
+## 2. Reuniones del Equipo  
+
+Para garantizar una correcta ejecución del proyecto, el equipo realizó las siguientes reuniones clave:  
+
+### **Reunión de Lanzamiento y Planeación (Día 1)**  
+- Se definieron los roles y responsabilidades de cada integrante.  
+- Se estableció el cronograma de trabajo y fechas de pre-entregas.  
+- Se discutieron las estrategias iniciales para abordar el problema.  
+- Se realizo el modelo CANVAS asignado.
+
+### **Reuniones de Seguimiento (2 veces por semana)**  
+- Se realizaron reuniones cortas de **30-45 minutos** para evaluar avances y resolver bloqueos.  
+- Se revisaron los resultados parciales de los modelos y se ajustaron estrategias.  
+- Se asignaron nuevas tareas según el progreso de cada integrante.  
+
+### **Reunión de Finalización (Día 6)**  
+- Se integraron todos los componentes del proyecto.  
+- Se verificó la calidad del modelo y la implementación en el notebook.  
+- Se identificaron mejoras para futuras entregas y se preparó la documentación final.  
+
+---
+
+## 3. Algoritmos Trabajados  
+
+Se probaron los siguientes algoritmos de machine learning para predecir si una noticia era falsa o verdadera:  
+
+- **Support Vector Machines (SVM)**: Maneja bien datos con alto número de dimensiones.  
+- **Naive Bayes**: Algoritmo basado en probabilidad, eficiente para clasificación de textos.  
+- **Random Forest**: Modelo de ensamble que mejoró la precisión.  
+
+El mejor modelo resultó ser **Random Forest**, con una precisión del 93% y un F1-score de 0.93.  
+
+---
+
+## 4. Retos Enfrentados y Soluciones  
+
+| **Reto** | **Solución** |
+|----------|-------------|
+| Data Leakage | Se testeo el modelo sobre datos usados para entrenar, generando un sobreajuste y estadisticas incoherentes. |
+| Carga de datos lenta | Se optimizó el procesamiento utilizando spacy. |
+| Overfitting en algunos modelos | Se ajustaron hiperparámetros de los modelos. |
+
+---
+
+## 5. Uso de ChatGPT  
+- Generación de código base para preprocesamiento con NLTK.  
+- Optimización de hiperparámetros mediante recomendaciones de configuración.  
+- Explicación de errores y sugerencias para mejorar la implementación del modelo.  
+- Ideas para mejorar la visualización de resultados.  
+
+---
+
+## 6. Distribución de Puntos (100 en total)  
+
+| **Integrante** | **Puntos Asignados** |
+|---------------|---------------------|
+| Juan Pablo Barón | 33 |
+| María José Amorocho | 34 |
+| Julián Mondragón | 33 |
+
+---
+
+## 7. Puntos a Mejorar para la Siguiente Entrega  
+- Mejor distribución de carga en etapas tempranas para evitar acumulación al final.  
+- Más reuniones cortas para mejorar la comunicación.  
+- Documentar mejor cada parte del código para facilitar futuras mejoras.  
+
+
 
