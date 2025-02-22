@@ -151,6 +151,61 @@ Finalmente, respecto a la interpretación por clase se hacen las siguientes obse
 -	**Para noticias falsas**: si el modelo clasifica una noticia como falsa, hay un 97% de probabilidad de que así sea. No obstante, no es capaz de detectar un 19% de las noticias que realmente son falsas.
 -	**Para las noticias verdaderas**: si el modelo clasifica una noticia como verdadera, hay un 85% de probabilidad de que así sea. Igualmente, detecta de manera correcta el 98% de las noticias verdaderas. 
 
+## Algoritmo #3: Random Forest - Julián Mondragón  
+Para el tercer modelo de clasificación, se utilizó **Random Forest**, un modelo de ensamble basado en múltiples árboles de decisión. Este enfoque ayuda a reducir el sobreajuste y mejorar la generalización del modelo.  
+
+### **1. Modelo de Aprendizaje: Random Forest**  
+Se optó por **Random Forest** debido a su capacidad para manejar grandes volúmenes de datos y capturar relaciones no lineales entre las características. Además, es menos sensible a datos ruidosos en comparación con otros algoritmos de aprendizaje supervisado.  
+
+**Fundamentos del Algoritmo**: Random Forest es un método de ensamble que combina múltiples árboles de decisión para mejorar la precisión y robustez del modelo. Cada árbol es entrenado con un subconjunto aleatorio de datos, y la predicción final se obtiene mediante votación mayoritaria.  
+
+Luego de realizar pruebas con diferentes cantidades de estimadores en el modelo **Random Forest**, se determinó que con **n = 100** se obtenía un buen F1-score, mientras que incrementarlo más allá de este valor generaba mejoras marginales en el rendimiento del modelo.  
+
+Debido a que un mayor número de estimadores incrementa significativamente el costo computacional, se decidió mantener n = 100 como el valor óptimo, garantizando un equilibrio entre precisión y eficiencia sin necesidad de aumentar innecesariamente los recursos de cómputo.
+
+El modelo final fue entrenado con estas configuraciones y validado utilizando **validación cruzada con k-fold (k=10)**.  
+
+### **2. Validación y Evaluación del Modelo**  
+Para evaluar el rendimiento de **Random Forest**, se aplicó validación cruzada y se obtuvieron los siguientes resultados:  
+
+#### **Resultados de Cross-Validation en datos de entrenamiento**  
+- **Accuracy**: 0.9322  
+- **Precision**: 0.9135  
+- **Recall**: 0.9591  
+- **F1-Score**: 0.9358  
+
+#### **Matriz de Confusión**  
+![image](https://github.com/user-attachments/assets/2f84ddac-9213-46e6-9b0d-83a270dc9239)
+
+#### **Reporte de Clasificación en Cross-Validation**  
+| Clase | Precisión | Recall | F1-Score | Soporte |
+|-------|----------|--------|----------|---------|
+| **0 (Noticias Falsas)** | 0.95 | 0.90 | 0.93 | 22825 |
+| **1 (Noticias Verdaderas)** | 0.91 | 0.96 | 0.94 | 24237 |
+
+- **Accuracy Total**: 93.22%  
+- **Tiempo total de entrenamiento**: 9.36 minutos  
+
+---
+
+### **3. Resultados en el Conjunto de Prueba Final**  
+El modelo fue evaluado en el conjunto de prueba final para verificar su desempeño en datos no vistos. Se obtuvieron los siguientes resultados:  
+
+| Métrica | Valor |
+|---------|-------|
+| **Accuracy** | 0.93 |
+| **Precision** | 0.94 |
+| **Recall** | 0.93 |
+| **F1-Score** | 0.93 |
+
+**Interpretación de los Resultados:**  
+- El modelo logra un **93% de precisión general**, lo que significa que clasifica correctamente la mayoría de las noticias.  
+- La **precisión del 94%** indica que cuando predice que una noticia es verdadera, es muy probable que realmente lo sea.  
+- El **recall del 93%** sugiere que el modelo identifica correctamente la mayoría de las noticias falsas.  
+
+En comparación con otros modelos, **Random Forest** mostró un mejor rendimiento general, balanceando precisión y recall. Se sugiere utilizar este modelo para la detección de noticias falsas en producción.  
+
+
 ***
 
 # Sección 4. (20%) Resultados:
