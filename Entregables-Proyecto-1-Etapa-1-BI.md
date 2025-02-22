@@ -213,6 +213,8 @@ En comparación con otros modelos, **Random Forest** mostró un mejor rendimient
 ## Descripción de los resultados obtenidos
 
 ## Análisis de las palabras seleccionadas
+![image](https://github.com/user-attachments/assets/72d7d9d3-300c-4686-8f02-8c757709e8b6)
+
 La palabra más repetida tanto en noticias verdaderas como en noticias falsas es 'gobierno' y en proporciones relativamente similares. No obstante, palabras como 'iniciativa', 'segun' y 'podria' hacen parte del top 10 de las palabras más frecuentes en noticias  falsas, por lo que podrían seleccionarse para seleccionar noticias no verídicas. 
 Estas palabras son claves para la organización precisamente porque, para una noticia que contenga en gran proporción estas palabras, puede sospecharse de su veracidad y su análisis podría considerarse como prioritario para detectar a tiempo si es falsa o no. Mientras se determina esto, podría ser útil marcar la noticia como 'veracidad no confirmada' y que los consumidores se enteren sobre el tipo de información que están leyendo. 
 
