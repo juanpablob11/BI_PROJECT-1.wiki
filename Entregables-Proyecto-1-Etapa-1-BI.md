@@ -338,4 +338,8 @@ El mejor modelo resultó ser **Random Forest**, con una precisión del 93% y un 
 - Documentar mejor cada parte del código para facilitar futuras mejoras.  
 
 
+***
 
+
+Video: https://github.com/user-attachments/assets/d262b8f7-53fc-479f-8cb3-75cb75828405
+Link de YT del video: https://youtu.be/UN4rYo_hRhc
