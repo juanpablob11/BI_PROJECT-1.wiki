@@ -211,6 +211,26 @@ En comparación con otros modelos, **Random Forest** mostró un mejor rendimient
 # Sección 4. (20%) Resultados:
  
 ## Descripción de los resultados obtenidos
+### Análisis de métricas en la detección de noticias falsas
+El proyecto implementó tres modelos de Machine Learning para la clasificación de noticias falsas: Support Vector Machine (SVM), Naïve Bayes y Random Forest. Se evaluó su desempeño utilizando métricas clave como accuracy, precisión, recall y F1-score, con el objetivo de determinar cuál modelo es más efectivo en la detección de desinformación y cómo sus resultados pueden ser aprovechados por la organización.
+
+El modelo Support Vector Machine (SVM) obtuvo una accuracy de 0.9178, con una precisión de 0.8950, un recall de 0.9521 y un F1-score de 0.9227. SVM logró un buen equilibrio entre precisión y recall, indicando que tiene una alta capacidad para identificar correctamente noticias falsas y minimizar falsos negativos. Sin embargo, el número de falsos positivos sigue siendo significativo, lo que implica que algunas noticias verdaderas pueden ser erróneamente clasificadas como falsas. Este modelo es adecuado para minimizar la omisión de noticias falsas, asegurando que la mayoría sean detectadas, aunque a costa de generar ciertas alarmas innecesarias en noticias reales.
+
+El algoritmo Naïve Bayes obtuvo una accuracy de 0.8976, con una precisión de 0.8482, un recall de 0.9757 y un F1-score de 0.9075. Destaca por su alto recall, lo que significa que detecta la mayoría de las noticias falsas. Sin embargo, su precisión es la más baja entre los tres modelos, indicando que clasifica erróneamente muchas noticias verdaderas como falsas. Este modelo es útil en contextos donde es preferible asegurar que todas las noticias falsas sean identificadas, incluso si algunas noticias reales son marcadas incorrectamente como falsas.
+
+Por su parte, el modelo Random Forest fue el que obtuvo los mejores resultados en términos generales, con una accuracy de 0.9322, una precisión de 0.9135, un recall de 0.9591 y un F1-score de 0.9358. Este modelo logra minimizar tanto los falsos positivos como los falsos negativos, manteniendo un excelente equilibrio entre precisión y recall. Esto lo convierte en la opción más confiable para detectar noticias falsas sin comprometer demasiado la veracidad de noticias auténticas. Su buen desempeño en todas las métricas lo posiciona como el modelo más adecuado para ser implementado en entornos donde se requiera un balance óptimo entre minimizar la desinformación y evitar daños colaterales a medios legítimos.
+
+El análisis comparativo indica que Naïve Bayes es ideal para asegurar que casi ninguna noticia falsa pase desapercibida, pero con una mayor tasa de falsos positivos. SVM mantiene un equilibrio aceptable, aunque con un leve sesgo hacia clasificar erróneamente algunas noticias verdaderas como falsas. Random Forest es el modelo más robusto y balanceado, ofreciendo la mejor combinación entre precisión y recall, lo que lo convierte en la opción más confiable para la detección de noticias falsas.
+
+Contribución de los modelos a los objetivos del negocio
+El objetivo principal de este proyecto es detectar noticias falsas de manera eficiente, permitiendo a la organización combatir la desinformación. Con base en las métricas analizadas, Random Forest es el modelo que mejor cumple con este propósito, ya que ofrece un excelente equilibrio entre precisión y recall, reduciendo el impacto de noticias clasificadas erróneamente.
+
+### ¿Cómo estos resultados aportan a la organización?
+
+- Minimización de la desinformación: Un modelo con alto recall como Naïve Bayes es útil para asegurarse de que pocas noticias falsas pasen desapercibidas.
+- Reducción del daño a medios legítimos: Un modelo con alta precisión, como Random Forest, minimiza los falsos positivos, evitando que noticias verídicas sean erróneamente clasificadas como falsas.
+- Mejor toma de decisiones: Implementar estos modelos en sistemas de monitoreo de noticias puede ayudar a los usuarios a identificar tendencias en la propagación de noticias falsas, permitiendo una mejor toma de decisiones en organismos de control y medios de comunicación.
+- Automatización eficiente: La capacidad de procesar grandes volúmenes de datos en poco tiempo permite a las plataformas de verificación de noticias escalar su impacto y responder rápidamente a la difusión de desinformación.
 
 ## Análisis de las palabras seleccionadas
 ![image](https://github.com/user-attachments/assets/72d7d9d3-300c-4686-8f02-8c757709e8b6)
