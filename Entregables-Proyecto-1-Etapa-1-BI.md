@@ -58,7 +58,7 @@ Después de aplicar el oversampling, se evidenciaron mejoras en el rendimiento d
 ***
 
 # Sección 3. (20%) Modelado y evaluación:
-Para todos los algoritmos se probo sobre alrededor de 47k datos ya que otros 17k jamas fueron presentados al modelo para verificar su correcta generalizacion en los tres algoritmos.
+Para todos los algoritmos se probo sobre alrededor de 47k datos ya que otros 17k jamas fueron presentados al modelo para verificar su correcta generalizacion en los tres algoritmos al poner al modelo a predecir sobre estos 17k.
 ## Algoritmo #1: Support Vector Machine (SVM) - Juan Pablo Baron Sandoval
 Para la tarea de clasificación de noticias falsas, se utilizó un modelo de clasificación basado en Support Vector Machines (SVM), específicamente Linear Support Vector Classifier (LinearSVC), el cual fue entrenado y evaluado utilizando validación cruzada con k-folds (k=10). Este enfoque permitió garantizar la estabilidad y generalización del modelo al mitigar problemas de sobreajuste y evaluar su rendimiento en diferentes subconjuntos de datos.
 
